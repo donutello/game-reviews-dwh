@@ -1,0 +1,24 @@
+name: reviews
+version: "1.0.0"
+config-version: 2
+profile: reviews
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+models:
+  reviews:
+    staging:
+      +schema: stg
+      +materialized: view
+    core:
+      +schema: core
+      +materialized: table
+    mart:
+      +schema: mart
+      +materialized: table
+seeds:
+  reviews:
+    +schema: core

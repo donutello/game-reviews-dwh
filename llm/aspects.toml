@@ -1,0 +1,84 @@
+# Что отзыв говорит о каждом аспекте товара: не упоминает, хвалит или ругает.
+# Инструкция для разметки собирается из этого файла; его хеш задаёт версию каждого запуска разметки.
+# Текст инструкции и описания аспектов — на английском, как и сами отзывы.
+version = "2"  # v2 после пилота: добавлены "support" и "appearance"; возвраты перенесены в "support"
+
+[[aspect]]
+key = "bugs"
+ru = "Ошибки и сбои"
+en = "Bugs and crashes: glitches, freezes, crashes, broken saves, game-breaking errors, patches that broke the game."
+
+[[aspect]]
+key = "launch"
+ru = "Не запускается, совместимость"
+en = "Won't start or install: compatibility with the console/PC/OS, region lock, DRM, activation, launcher or account problems that prevent playing."
+
+[[aspect]]
+key = "online"
+ru = "Онлайн и серверы"
+en = "Online play: multiplayer, servers, matchmaking, lag, always-online requirement, shut-down services."
+
+[[aspect]]
+key = "gameplay"
+ru = "Игровой процесс"
+en = "Gameplay: fun, mechanics, difficulty, pacing, replay value, how enjoyable it is to play."
+
+[[aspect]]
+key = "content"
+ru = "Объём контента"
+en = "Amount of content: length, number of levels/modes/characters, missing features or modes, content cut from the game."
+
+[[aspect]]
+key = "graphics"
+ru = "Графика, звук, производительность"
+en = "Graphics, sound and performance: visuals, art, music, voice acting, frame rate, loading times, resolution."
+
+[[aspect]]
+key = "story"
+ru = "Сюжет и персонажи"
+en = "Story and characters: plot, writing, characters, dialogue, ending."
+
+[[aspect]]
+key = "controls"
+ru = "Управление"
+en = "Controls in a game: responsiveness, control scheme, camera, motion controls, how the game handles."
+
+[[aspect]]
+key = "value"
+ru = "Цена и ценность"
+en = "Price and value for money: too expensive, worth it, a bargain, overpriced for what you get."
+
+[[aspect]]
+key = "monetization"
+ru = "Микроплатежи и DLC"
+en = "Monetization: microtransactions, loot boxes, pay-to-win, DLC or season passes, content locked behind payments."
+
+[[aspect]]
+key = "durability"
+ru = "Качество и надёжность устройства"
+en = "Hardware quality and reliability of a physical device (controller, headset, console, cable, accessory): build quality, defects, stopped working, broke after some time, battery, drift."
+
+[[aspect]]
+key = "usability"
+ru = "Удобство устройства"
+en = "Comfort and ease of use of a physical device: ergonomics, fit, weight, setup, pairing, button layout."
+
+[[aspect]]
+key = "delivery"
+ru = "Доставка и упаковка"
+en = "Shipping and packaging: late or lost delivery, damaged box or case, poor packaging, seller shipping."
+
+[[aspect]]
+key = "listing"
+ru = "Не тот товар, подделка, код"
+en = "Wrong or misrepresented item: not as described, wrong version or region, used sold as new, counterfeit, missing parts, digital code missing or not working."
+
+[[aspect]]
+key = "support"
+ru = "Поддержка, гарантия, возврат"
+en = "Customer service, warranty and returns: manufacturer or seller support, warranty claims, refunds, return process."
+
+[[aspect]]
+key = "appearance"
+ru = "Внешний вид устройства"
+en = "Look of a physical product: design, colour, lighting/RGB, finish, how it looks on the shelf or desk."

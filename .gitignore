@@ -1,0 +1,24 @@
+# Окружения и кеши
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+
+# Скачанные и сгенерированные данные (адреса и контрольные суммы — в data/sources.json)
+data/raw/*.gz
+data/raw/*.part
+data/volumes/
+data/work/
+
+
+# Результаты запусков: модель ONNX с токенизатором и показателями (пишет ml/export_onnx.py) и журнал запросов к
+# языковым моделям (дописывает llm/client.py)
+ml/onnx/
+llm/ledger.jsonl
+
+# Результаты сборки
+dashboard/bundle.zip
+dashboard/screenshots/
+dbt/target/
+dbt/logs/

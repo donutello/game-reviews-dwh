@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: hub_review
+    description: Хаб отзывов, бизнес-ключ (user_id, parent_asin, timestamp_ms).
+    columns:
+      - name: review_hk
+        tests: [unique, not_null]
+      - name: user_id
+        tests: [not_null]
+      - name: parent_asin
+        tests: [not_null]
+  - name: hub_product
+    columns:
+      - name: product_hk
+        tests: [unique, not_null]
+      - name: parent_asin
+        tests: [unique, not_null]
+  - name: hub_user
+    columns:
+      - name: user_hk
+        tests: [unique, not_null]
+  - name: link_review
+    columns:
+      - name: review_hk
+        tests:
+          - unique
+          - relationships: {to: ref('hub_review'), field: review_hk}
+      - name: product_hk
+        tests:
+          - relationships: {to: ref('hub_product'), field: product_hk}
+      - name: user_hk
+        tests:
+          - relationships: {to: ref('hub_user'), field: user_hk}
+  - name: sat_review
+    columns:
+      - name: review_hk
+        tests: [unique, not_null]
+      - name: rating
+        tests:
+          - not_null
+          - accepted_values: {values: [1, 2, 3, 4, 5], quote: false}
+      - name: reviewed_at
+        tests:
+          - not_null
+          - accepted_range: {min_value: "'1995-01-01'", max_value: "'2024-01-01'"}
+  - name: sat_product
+    columns:
+      - name: product_hk
+        tests: [unique, not_null]
+      - name: platform_family
+        tests:
+          - accepted_values:
+              values: ['Nintendo', 'PlayStation', 'Xbox', 'PC', 'Mac', 'Sega', 'VR', 'Другие ретро-системы', 'Не указана']
+      - name: product_type
+        tests:
+          - accepted_values: {values: ['Игры', 'Аксессуары', 'Консоли и устройства', 'Дополнения (DLC)', 'Прочее']}
+  - name: sat_review_prediction
+    columns:
+      - name: review_hk
+        tests:
+          - relationships: {to: ref('hub_review'), field: review_hk}

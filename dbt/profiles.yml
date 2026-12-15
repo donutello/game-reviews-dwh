@@ -1,0 +1,13 @@
+reviews:
+  target: prod
+  outputs:
+    prod:
+      type: postgres
+      host: "{{ env_var('PGHOST', 'postgres') }}"
+      port: 5432
+      user: postgres
+      password: "{{ env_var('PGPASSWORD') }}"
+      dbname: warehouse
+      schema: public
+      threads: 4
+      connect_timeout: 30

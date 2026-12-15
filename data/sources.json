@@ -1,0 +1,30 @@
+{
+  "dataset": "Amazon Reviews 2023",
+  "category": "Video_Games",
+  "downloaded_utc": "2026-10-31",
+  "documentation": "https://amazon-reviews-2023.github.io/",
+  "ratings_release_documentation": "https://amazon-reviews-2023.github.io/data_processing/0core.html",
+  "files": [
+    {
+      "file": "amazon-videogames-ratings.csv.gz",
+      "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/benchmark/0core/rating_only/Video_Games.csv.gz",
+      "status": 200,
+      "bytes": 114798907,
+      "sha256": "30692f9806e33a7b5d8b599b73d7ca33dbfefb0abdfc1578052a101f2e64b3cd"
+    },
+    {
+      "file": "amazon-videogames-meta.jsonl.gz",
+      "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories/meta_Video_Games.jsonl.gz",
+      "status": 200,
+      "bytes": 103096082,
+      "sha256": "ced9696b0874121327a438bfe9d3d01aba45da158e58f94f4920352d75fc1fc9"
+    },
+    {
+      "file": "amazon-videogames-reviews.jsonl.gz",
+      "url": "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/Video_Games.jsonl.gz",
+      "status": 200,
+      "bytes": 814206092,
+      "sha256": "52d8762c94a5b99d3bccdb31c15cc6c99e05c89f9042cd3753b3b623a44bc193"
+    }
+  ]
+}

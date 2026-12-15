@@ -1,0 +1,18 @@
+# Python 3.14. Что нужно скриптам вне контейнеров: разметка, цели обучения, оценка,
+# экспорт в ONNX. Самому обучению (ml/gpu/train.py) нужны torch, transformers и pyarrow на машине с видеокартой.
+# Контейнеры ставят свои зависимости сами (infra/*/).
+httpx==0.29.0
+numpy==2.5.5
+scikit-learn==1.10.0
+duckdb==2.0.1
+pyarrow==26.0.1
+polars==2.2.0
+psycopg[binary]==3.3.10
+pyyaml==6.0.5
+requests==2.34.2
+torch==2.15.0
+transformers==5.27.1
+onnx==1.23.2
+onnxruntime==1.32.0
+tokenizers==0.23.3
+confluent-kafka==2.16.2

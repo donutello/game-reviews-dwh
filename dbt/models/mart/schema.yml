@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: dim_product
+    columns:
+      - name: product_hk
+        tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests: [unique, not_null]
+  - name: fact_review
+    description: Одна строка на отзыв; аспекты — по основной модели.
+    columns:
+      - name: review_hk
+        tests: [unique, not_null]
+      - name: product_hk
+        tests:
+          - not_null
+          - relationships: {to: ref('dim_product'), field: product_hk}
+      - name: date_key
+        tests:
+          - relationships: {to: ref('dim_date'), field: date_key}
+  - name: fact_review_aspect
+    columns:
+      - name: aspect_id
+        tests:
+          - relationships: {to: ref('dim_aspect'), field: aspect_id}
+      - name: prob
+        tests:
+          - accepted_range: {min_value: 0, max_value: 1}
+      - name: polarity
+        tests:
+          - accepted_values: {values: ['neg', 'pos']}

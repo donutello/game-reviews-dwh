@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: staging
+    description: Исходные записи без изменений, загружает задание Spark (pipeline/spark_lake.py).
+    schema: staging
+    tables:
+      - name: reviews_raw
+        description: Одна строка JSON из Video_Games.jsonl.gz на строку таблицы.
+        columns:
+          - name: record
+            tests: [not_null]
+      - name: products_raw
+        description: Одна строка JSON из meta_Video_Games.jsonl.gz на строку таблицы.
+      - name: ratings
+        description: CSV только с оценками, выпуск 0-core (пользователь, товар, оценка, время).
+  - name: ml
+    description: Результаты разметки и нейросети, загружает ml/load_predictions.py.
+    schema: ml
+    tables:
+      - name: model_runs
+        description: Одна строка на метод или обученную версию модели.
+      - name: predictions
+        description: Для каждого отзыва и запуска модели — вероятность жалобы и похвалы по каждому аспекту.
+      - name: llm_labels
+        description: Разметка отзывов выборок каждой языковой моделью.
+      - name: model_eval
+        description: Качество каждого метода на контрольной выборке, считает ml/evaluate.py.
+  - name: analysis
+    schema: analysis
+    tables:
+      - name: product_segments
+      - name: segment_factors
+      - name: discriminant
+  - name: meta_log
+    schema: meta
+    tables:
+      - name: load_log
